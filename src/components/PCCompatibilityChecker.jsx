@@ -31,7 +31,7 @@ const PCCompatibilityChecker = ({ selectedParts }) => {
     if (selectedParts.gpu && selectedParts.psu) {
       const gpuPower = selectedParts.gpu.powerRequirement || 0
       const psuPower = selectedParts.psu.wattage || 0
-      
+
       if (gpuPower > psuPower * 0.8) {
         issues.push({
           type: 'error',
@@ -51,7 +51,7 @@ const PCCompatibilityChecker = ({ selectedParts }) => {
     if (selectedParts.gpu && selectedParts.case) {
       const gpuLength = selectedParts.gpu.length || 0
       const caseGpuClearance = selectedParts.case.gpuClearance || 0
-      
+
       if (gpuLength > caseGpuClearance) {
         issues.push({
           type: 'error',
@@ -65,7 +65,7 @@ const PCCompatibilityChecker = ({ selectedParts }) => {
     if (selectedParts.cooling && selectedParts.case) {
       const coolerHeight = selectedParts.cooling.height || 0
       const caseCpuClearance = selectedParts.case.cpuCoolerClearance || 0
-      
+
       if (coolerHeight > caseCpuClearance) {
         issues.push({
           type: 'error',
@@ -122,7 +122,7 @@ const PCCompatibilityChecker = ({ selectedParts }) => {
   return (
     <div className="compatibility-checker">
       <h3>Compatibility Check</h3>
-      
+
       <div className="compatibility-status">
         {issues.length === 0 && warnings.length === 0 && (
           <div className="status-item success">
@@ -130,14 +130,14 @@ const PCCompatibilityChecker = ({ selectedParts }) => {
             <span>All components are compatible</span>
           </div>
         )}
-        
+
         {issues.length === 0 && warnings.length > 0 && (
           <div className="status-item warning">
             <span className="status-icon">⚠️</span>
             <span>Compatible with warnings</span>
           </div>
         )}
-        
+
         {issues.length > 0 && (
           <div className="status-item error">
             <span className="status-icon">❌</span>
@@ -180,9 +180,9 @@ const PCCompatibilityChecker = ({ selectedParts }) => {
         </div>
         {selectedParts.psu && (
           <div className="power-bar">
-            <div 
+            <div
               className="power-usage"
-              style={{ 
+              style={{
                 width: `${Math.min(100, (calculateTotalPower() / selectedParts.psu.wattage) * 100)}%`,
                 backgroundColor: calculateTotalPower() > selectedParts.psu.wattage * 0.8 ? '#f44336' : '#4caf50'
               }}
