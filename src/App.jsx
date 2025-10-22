@@ -4,6 +4,7 @@ import UseCaseSelection from './components/UseCaseSelection'
 import BudgetSelection from './components/BudgetSelection'
 import ProductList from './components/ProductList'
 import CustomPCBuilder from './components/CustomPCBuilder'
+import OptimizeYourMachine from './components/OptimizeYourMachine'
 import './App.css'
 
 function App() {
@@ -14,7 +15,11 @@ function App() {
 
   const handleDeviceSelect = (selectedDevice) => {
     setDevice(selectedDevice)
-    setStep('useCase')
+    if (selectedDevice === 'Optimize') {
+      setStep('optimize')
+    } else {
+      setStep('useCase')
+    }
   }
 
   const handleUseCaseSelect = (selectedUseCase) => {
@@ -38,10 +43,17 @@ function App() {
     } else if (step === 'budget' || step === 'custom') {
       setStep('useCase')
       setUseCase(null)
-    } else if (step === 'useCase') {
+    } else if (step === 'useCase' || step === 'optimize') {
       setStep('device')
       setDevice(null)
     }
+  }
+
+  const handleNavigateHome = () => {
+    setStep('device')
+    setDevice(null)
+    setUseCase(null)
+    setBudget(null)
   }
 
   return (
@@ -53,13 +65,15 @@ function App() {
           {step === 'budget' && `Choose Your Budget for ${useCase}`}
           {step === 'products' && `Products for ${useCase} in Budget: ${budget}`}
           {step === 'custom' && 'Custom PC'}
+          {step === 'optimize' && 'Optimize Your Machine'}
         </h1>
         <p id="main-subtitle">
           {step === 'device' && 'Find the perfect device for your needs'}
           {step === 'useCase' && `Select the primary purpose for your ${device.toLowerCase()}`}
           {step === 'budget' && 'Select your budget range to see what you can get'}
           {step === 'products' && 'Here are some products that match your criteria'}
-          {step === 'custom' && 'We will add build options soon.'}
+          {step === 'custom' && 'Build your perfect PC step by step with compatibility checking'}
+          {step === 'optimize' && 'Enhance your computer\'s performance with our optimization tools'}
         </p>
       </header>
 
@@ -68,7 +82,8 @@ function App() {
         {step === 'useCase' && <UseCaseSelection device={device} onSelect={handleUseCaseSelect} onBack={handleBack} />}
         {step === 'budget' && <BudgetSelection useCase={useCase} onSelect={handleBudgetSelect} onBack={handleBack} />}
         {step === 'products' && <ProductList device={device} useCase={useCase} budget={budget} onBack={handleBack} />}
-        {step === 'custom' && <CustomPCBuilder onBack={handleBack} />}
+        {step === 'custom' && <CustomPCBuilder onBack={handleBack} onNavigateHome={handleNavigateHome} />}
+        {step === 'optimize' && <OptimizeYourMachine onBack={handleBack} onNavigateHome={handleNavigateHome} />}
       </main>
 
       <footer>

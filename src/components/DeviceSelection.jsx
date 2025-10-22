@@ -13,6 +13,10 @@ function DeviceSelection({ onSelect }) {
           <h2>Desktop</h2>
           <p>Powerful, upgradable, and ideal for home or office setups.</p>
         </div>
+        <div className="choice-card optimize-card" onClick={() => onSelect('Optimize')}>
+          <h2>Optimize Your Machine</h2>
+          <p>Enhance your existing computer's performance and efficiency.</p>
+        </div>
       </div>
     </>
   )

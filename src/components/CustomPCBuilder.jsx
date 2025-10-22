@@ -31,6 +31,17 @@ const CustomPCBuilder = ({ onBack, onNavigateHome }) => {
     cooling: 'CPU Cooling'
   }
 
+  const partIcons = {
+    cpu: '🖥️',
+    motherboard: '🔌',
+    memory: '💾',
+    storage: '💿',
+    gpu: '🎮',
+    psu: '⚡',
+    case: '📦',
+    cooling: '❄️'
+  }
+
   const handlePartSelect = (partType, part) => {
     setSelectedParts(prev => ({
       ...prev,
@@ -77,6 +88,7 @@ const CustomPCBuilder = ({ onBack, onNavigateHome }) => {
               className={`step ${currentStep === part ? 'active' : ''} ${selectedParts[part] ? 'completed' : ''}`}
               onClick={() => handleStepClick(part)}
             >
+              <div className="step-icon">{partIcons[part]}</div>
               <div className="step-number">{index + 1}</div>
               <div className="step-label">{partLabels[part]}</div>
               {selectedParts[part] && (
